@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elisabeth Pedro - Detalhes do Curso</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3f2ef;
+            color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+        }
+
+        /* Link Voltar */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(0, 0, 0, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .back-link:hover {
+            color: #0a66c2;
+        }
+
+        /* Card Principal do Curso */
+        .course-detail-card {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+        }
+
+        .course-banner {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #0073b1, #004b76);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 24px;
+            position: relative;
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background-color: rgba(0, 0, 0, 0.25);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .course-body {
+            padding: 24px;
+        }
+
+        .course-category {
+            color: #0a66c2;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .course-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        /* Instrutor */
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .instructor-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #e0e0e0;
+        }
+
+        .instructor-name {
+            font-size: 14px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .instructor-role {
+            font-size: 12px;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Detalhes da Aula */
+        .class-details {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: rgba(0, 0, 0, 0.6);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        .vagas-badge {
+            color: #057642;
+        }
+
+        /* Preço */
+        .price-section {
+            margin-bottom: 20px;
+        }
+
+        .price-label {
+            font-size: 13px;
+            color: rgba(0, 0, 0, 0.6);
+            display: block;
+        }
+
+        .course-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        /* Botões Principais */
+        .btn {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background-color: #0a66c2;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #004182;
+        }
+
+        .btn-secondary {
+            background-color: #ffffff;
+            color: #0a66c2;
+            border: 1.5px solid #0a66c2;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(10, 102, 194, 0.08);
+        }
+
+        .btn-success {
+            background-color: #057642;
+            color: #ffffff;
+            margin-top: 12px;
+            margin-bottom: 0;
+        }
+
+        .btn-success:hover {
+            background-color: #044b2a;
+        }
+
+        /* Secções Ocultas (Formulário e Pagamento) */
+        .hidden-box {
+            display: none;
+            background-color: #f9fafb;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+
+        .hidden-box.active {
+            display: block;
+        }
+
+        .box-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        /* Campos do Formulário */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: rgba(0, 0, 0, 0.8);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #ffffff;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.15);
+        }
+
+        /* Card Coordenadas Bancárias */
+        .bank-card {
+            background-color: #ffffff;
+            border: 1px dashed #0a66c2;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .bank-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+
+        .bank-row:last-child {
+            border-bottom: none;
+        }
+
+        .bank-row span:first-child {
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .bank-row span:last-child {
+            font-weight: 700;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        /* Secção Comprovativo */
+        .proof-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .file-input-wrapper {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            background-color: #fafafa;
+            margin-bottom: 16px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            width: 100%;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← Voltar aos cursos</a>
+
+        <div class="course-detail-card">
+            <!-- Banner -->
+            <div class="course-banner">
+                Gestão Ágil
+                <span class="course-badge">Online</span>
+            </div>
+
+            <div class="course-body">
+                <!-- Título do Curso -->
+                <span class="course-category">Gestão</span>
+                <h1 class="course-title">Scrum e Kanban</h1>
+
+                <!-- Instrutor -->
+                <div class="course-instructor">
+                    <img class="instructor-avatar" src="./assets/images/elisabeth.png" alt="Elisabeth Pedro">
+                    <div>
+                        <span class="instructor-name">Elisabeth Pedro</span>
+                        <span class="instructor-role">Engenheira Informática (Nestlé)</span>
+                    </div>
+                </div>
+
+                <!-- Detalhes da Aula -->
+                <div class="class-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Plataforma</span>
+                        <span class="detail-value">Zoom</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Dia e Hora</span>
+                        <span class="detail-value">Sábado, às 17h</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Vagas Disponíveis</span>
+                        <span class="detail-value vagas-badge">5 vagas</span>
+                    </div>
+                </div>
+
+                <!-- Preço -->
+                <div class="price-section">
+                    <span class="price-label">Investimento</span>
+                    <span class="course-price">5.000 AOA</span>
+                </div>
+
+                <!-- 1. Botão Aderir -->
+                <button type="button" class="btn btn-primary" onclick="toggleSection('form-aderir')">
+                    Aderir ao Curso
+                </button>
+
+                <!-- Formulário de Inscrição -->
+                <div id="form-aderir" class="hidden-box">
+                    <h3 class="box-title">Dados de Inscrição</h3>
+                    <form onsubmit="salvarDados(event)">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" placeholder="Digite o seu nome" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bi">Número de Bilhete (BI)</label>
+                            <input type="text" id="bi" placeholder="Ex: 001234567LA041" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" placeholder="Ex: 923 000 000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="provincia">Província</label>
+                            <select id="provincia" required>
+                                <option value="">Selecione a província...</option>
+                                <option value="Luanda">Luanda</option>
+                                <option value="Benguela">Benguela</option>
+                                <option value="Huambo">Huambo</option>
+                                <option value="Huíla">Huíla</option>
+                                <option value="Cabinda">Cabinda</option>
+                                <option value="Outra">Outra</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-bottom: 0;">
+                            Confirmar Dados
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 2. Botão Fazer Pagamento -->
+                <button type="button" class="btn btn-secondary" onclick="toggleSection('card-pagamento')">
+                    Fazer Pagamento
+                </button>
+
+                <!-- Card com Coordenadas Bancárias -->
+                <div id="card-pagamento" class="hidden-box">
+                    <h3 class="box-title">Pagamento por Referência (Multicaixa)</h3>
+                    <div class="bank-card">
+                        <div class="bank-row">
+                            <span>Valor:</span>
+                            <span>5.000 AOA</span>
+                        </div>
+                        <div class="bank-row">
+                            <span>Entidade:</span>
+                            <span>00930</span>
+                        </div>
+                        <div class="bank-row">
+                            <span>Referência:</span>
+                            <span>66554327</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Anexo de Comprovativo e Botão Finalizar -->
+                <div class="proof-section">
+                    <div class="form-group">
+                        <label for="comprovativo">Anexar Comprovativo de Pagamento</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="comprovativo" accept=".pdf,.jpg,.jpeg,.png" required>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-success" onclick="finalizarInscricao()">
+                        Finalizar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('active');
+        }
+
+        function salvarDados(event) {
+            event.preventDefault();
+            alert('Dados guardados! Agora pode realizar o pagamento e anexar o comprovativo.');
+            document.getElementById('card-pagamento').classList.add('active');
+        }
+
+        function finalizarInscricao() {
+            const comprovativo = document.getElementById('comprovativo');
+            if (!comprovativo.files.length) {
+                alert('Por favor, anexe o comprovativo de pagamento antes de finalizar.');
+                return;
+            }
+            alert('Inscrição finalizada com sucesso! Entraremos em contacto em breve.');
+        }
+    </script>
+
+</body>
+
+</html>
