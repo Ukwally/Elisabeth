@@ -165,7 +165,7 @@
 
         /* Preço */
         .price-section {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .price-label {
@@ -180,62 +180,13 @@
             color: rgba(0, 0, 0, 0.9);
         }
 
-        /* Botões Principais */
-        .btn {
-            width: 100%;
-            padding: 12px 20px;
-            border-radius: 24px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: background-color 0.2s;
-            margin-bottom: 12px;
-        }
-
-        .btn-primary {
-            background-color: #0a66c2;
-            color: #ffffff;
-        }
-
-        .btn-primary:hover {
-            background-color: #004182;
-        }
-
-        .btn-secondary {
-            background-color: #ffffff;
-            color: #0a66c2;
-            border: 1.5px solid #0a66c2;
-        }
-
-        .btn-secondary:hover {
-            background-color: rgba(10, 102, 194, 0.08);
-        }
-
-        .btn-success {
-            background-color: #057642;
-            color: #ffffff;
-            margin-top: 12px;
-            margin-bottom: 0;
-        }
-
-        .btn-success:hover {
-            background-color: #044b2a;
-        }
-
-        /* Secções Ocultas (Formulário e Pagamento) */
-        .hidden-box {
-            display: none;
+        /* Secções Visíveis (Formulário e Pagamento) */
+        .info-box {
             background-color: #f9fafb;
             border: 1px solid #e0e0e0;
             border-radius: 8px;
             padding: 20px;
-            margin-top: 8px;
-            margin-bottom: 16px;
-        }
-
-        .hidden-box.active {
-            display: block;
+            margin-bottom: 18px;
         }
 
         .box-title {
@@ -250,6 +201,10 @@
             margin-bottom: 14px;
         }
 
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
         .form-group label {
             display: block;
             font-size: 13px;
@@ -258,8 +213,7 @@
             color: rgba(0, 0, 0, 0.8);
         }
 
-        .form-group input,
-        .form-group select {
+        .form-group input {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid #cbd5e1;
@@ -269,8 +223,7 @@
             outline: none;
         }
 
-        .form-group input:focus,
-        .form-group select:focus {
+        .form-group input:focus {
             border-color: #0a66c2;
             box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.15);
         }
@@ -304,25 +257,29 @@
             color: rgba(0, 0, 0, 0.9);
         }
 
-        /* Secção Comprovativo */
-        .proof-section {
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .file-input-wrapper {
-            border: 1.5px dashed #cbd5e1;
-            border-radius: 8px;
-            padding: 16px;
-            text-align: center;
-            background-color: #fafafa;
-            margin-bottom: 16px;
-        }
-
-        .file-input-wrapper input[type="file"] {
+        /* Botão Principal Final */
+        .btn {
             width: 100%;
-            font-size: 14px;
+            padding: 12px 20px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-success {
+            background-color: #057642;
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background-color: #044b2a;
+        }
+
+        .payment-action-section {
+            margin-top: 8px;
         }
     </style>
 </head>
@@ -375,61 +332,34 @@
                     <span class="course-price">5.000 AOA</span>
                 </div>
 
-                <!-- 1. Botão Aderir -->
-                <button type="button" class="btn btn-primary" onclick="toggleSection('form-aderir')">
-                    Aderir ao Curso
-                </button>
-
                 <!-- Formulário de Inscrição -->
-                <div id="form-aderir" class="hidden-box">
+                <div id="form-aderir" class="info-box">
                     <h3 class="box-title">Dados de Inscrição</h3>
-                    <form onsubmit="salvarDados(event)">
+                    <form id="inscricao-form">
                         <div class="form-group">
                             <label for="nome">Nome Completo</label>
-                            <input type="text" id="nome" placeholder="Digite o seu nome" required>
+                            <input type="text" id="nome" name="nome" placeholder="Digite o seu nome" required>
                         </div>
 
                         <div class="form-group">
                             <label for="bi">Número de Bilhete (BI)</label>
-                            <input type="text" id="bi" placeholder="Ex: 001234567LA041" required>
+                            <input type="text" id="bi" name="bi" placeholder="Ex: 001234567LA041" required>
                         </div>
 
                         <div class="form-group">
                             <label for="telefone">Telefone</label>
-                            <input type="tel" id="telefone" placeholder="Ex: 923 000 000" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="provincia">Província</label>
-                            <select id="provincia" required>
-                                <option value="">Selecione a província...</option>
-                                <option value="Luanda">Luanda</option>
-                                <option value="Benguela">Benguela</option>
-                                <option value="Huambo">Huambo</option>
-                                <option value="Huíla">Huíla</option>
-                                <option value="Cabinda">Cabinda</option>
-                                <option value="Outra">Outra</option>
-                            </select>
+                            <input type="tel" id="telefone" name="telefone" placeholder="Ex: 923 000 000" required>
                         </div>
 
                         <div class="form-group">
                             <label for="email">E-mail</label>
-                            <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+                            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
                         </div>
-
-                        <button type="submit" class="btn btn-primary" style="margin-bottom: 0;">
-                            Confirmar Dados
-                        </button>
                     </form>
                 </div>
 
-                <!-- 2. Botão Fazer Pagamento -->
-                <button type="button" class="btn btn-secondary" onclick="toggleSection('card-pagamento')">
-                    Fazer Pagamento
-                </button>
-
                 <!-- Card com Coordenadas Bancárias -->
-                <div id="card-pagamento" class="hidden-box">
+                <div id="card-pagamento" class="info-box">
                     <h3 class="box-title">Pagamento por Referência (Multicaixa)</h3>
                     <div class="bank-card">
                         <div class="bank-row">
@@ -447,17 +377,10 @@
                     </div>
                 </div>
 
-                <!-- 3. Anexo de Comprovativo e Botão Finalizar -->
-                <div class="proof-section">
-                    <div class="form-group">
-                        <label for="comprovativo">Anexar Comprovativo de Pagamento</label>
-                        <div class="file-input-wrapper">
-                            <input type="file" id="comprovativo" accept=".pdf,.jpg,.jpeg,.png" required>
-                        </div>
-                    </div>
-
-                    <button type="button" class="btn btn-success" onclick="finalizarInscricao()">
-                        Finalizar
+                <!-- Botão Pagar Agora -->
+                <div class="payment-action-section">
+                    <button type="button" class="btn btn-success" onclick="pagarAgora()">
+                        Pagar agora
                     </button>
                 </div>
 
@@ -466,24 +389,26 @@
     </div>
 
     <script>
-        function toggleSection(id) {
-            const element = document.getElementById(id);
-            element.classList.toggle('active');
-        }
+        function pagarAgora() {
+            const form = document.getElementById('inscricao-form');
 
-        function salvarDados(event) {
-            event.preventDefault();
-            alert('Dados guardados! Agora pode realizar o pagamento e anexar o comprovativo.');
-            document.getElementById('card-pagamento').classList.add('active');
-        }
-
-        function finalizarInscricao() {
-            const comprovativo = document.getElementById('comprovativo');
-            if (!comprovativo.files.length) {
-                alert('Por favor, anexe o comprovativo de pagamento antes de finalizar.');
+            if (!form.checkValidity()) {
+                form.reportValidity();
                 return;
             }
-            alert('Inscrição finalizada com sucesso! Entraremos em contacto em breve.');
+
+            const dados = {
+                nome: document.getElementById('nome').value.trim(),
+                bi: document.getElementById('bi').value.trim(),
+                telefone: document.getElementById('telefone').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                valor: '5.000 AOA',
+                entidade: '00930',
+                referencia: '66554327'
+            };
+
+            console.log('Dados para pagamento:', dados);
+            alert('A processar o pagamento de 5.000 AOA...');
         }
     </script>
 
