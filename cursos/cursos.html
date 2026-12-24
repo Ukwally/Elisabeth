@@ -753,7 +753,7 @@
 
         </main>
     </div>
-    <script>
+    <!--script>
         document.querySelectorAll('.btn-enroll[data-url]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const url = btn.getAttribute('data-url');
@@ -762,6 +762,70 @@
                 }
             });
         });
+    </script-->
+
+
+    <script>
+        const idsCursos = [
+            'scrum',
+            'sap',
+            'kpis',
+            'teams',
+            'excel',
+            'powerapps',
+            'powerbi',
+            'issabel',
+            'cameras'
+        ];
+
+        const cards = document.querySelectorAll('.course-card');
+
+        // Liga cada card ao seu respectivo ?id= na página de detalhes
+        cards.forEach((card, index) => {
+            const botao = card.querySelector('.btn-enroll');
+            const id = idsCursos[index];
+
+            if (botao && id) {
+                const url = `detalhes.html?id=${id}`;
+                botao.dataset.url = url;
+                botao.addEventListener('click', () => {
+                    window.location.href = url;
+                });
+            }
+        });
+
+        // Filtro por categoria e busca por texto
+        const inputBusca = document.querySelector('.search-box input');
+        const botoesFiltro = document.querySelectorAll('.filter-tags .tag');
+        let categoriaAtiva = 'Todos';
+
+        function filtrarCursos() {
+            const termo = (inputBusca ? inputBusca.value : '').toLowerCase().trim();
+
+            cards.forEach(card => {
+                const categoria = (card.querySelector('.course-category')?.textContent || '').toLowerCase();
+                const textoCard = card.textContent.toLowerCase();
+
+                const bateCategoria =
+                    categoriaAtiva === 'Todos' || categoria.includes(categoriaAtiva.toLowerCase());
+                const bateBusca = !termo || textoCard.includes(termo);
+
+                card.style.display = bateCategoria && bateBusca ? '' : 'none';
+            });
+        }
+
+        botoesFiltro.forEach(botao => {
+            botao.addEventListener('click', () => {
+                botoesFiltro.forEach(b => b.classList.remove('active'));
+                botao.classList.add('active');
+                categoriaAtiva = botao.textContent.trim();
+                filtrarCursos();
+            });
+        });
+
+        if (inputBusca) {
+            inputBusca.addEventListener('input', filtrarCursos);
+        }
     </script>
 
 </body>

@@ -28,7 +28,6 @@
             max-width: 720px;
         }
 
-        /* Link Voltar */
         .back-link {
             display: inline-flex;
             align-items: center;
@@ -44,7 +43,6 @@
             color: #0a66c2;
         }
 
-        /* Card Principal do Curso */
         .course-detail-card {
             background: #ffffff;
             border-radius: 8px;
@@ -99,7 +97,6 @@
             line-height: 1.3;
         }
 
-        /* Instrutor */
         .course-instructor {
             display: flex;
             align-items: center;
@@ -128,7 +125,6 @@
             color: rgba(0, 0, 0, 0.6);
         }
 
-        /* Detalhes da Aula */
         .class-details {
             background-color: #f8fafc;
             border: 1px solid #e2e8f0;
@@ -163,7 +159,6 @@
             color: #057642;
         }
 
-        /* Preço */
         .price-section {
             margin-bottom: 24px;
         }
@@ -180,7 +175,6 @@
             color: rgba(0, 0, 0, 0.9);
         }
 
-        /* Secções Visíveis (Formulário e Pagamento) */
         .info-box {
             background-color: #f9fafb;
             border: 1px solid #e0e0e0;
@@ -196,7 +190,6 @@
             color: rgba(0, 0, 0, 0.9);
         }
 
-        /* Campos do Formulário */
         .form-group {
             margin-bottom: 14px;
         }
@@ -228,7 +221,6 @@
             box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.15);
         }
 
-        /* Card Coordenadas Bancárias */
         .bank-card {
             background-color: #ffffff;
             border: 1px dashed #0a66c2;
@@ -257,7 +249,6 @@
             color: rgba(0, 0, 0, 0.9);
         }
 
-        /* Botão Principal Final */
         .btn {
             width: 100%;
             padding: 12px 20px;
@@ -291,15 +282,15 @@
 
         <div class="course-detail-card">
             <!-- Banner -->
-            <div class="course-banner">
-                Gestão Ágil
+            <div class="course-banner" id="curso-banner">
+                <span id="curso-banner-texto">Gestão Ágil</span>
                 <span class="course-badge">Online</span>
             </div>
 
             <div class="course-body">
                 <!-- Título do Curso -->
-                <span class="course-category">Gestão</span>
-                <h1 class="course-title">Scrum e Kanban</h1>
+                <span class="course-category" id="curso-categoria">Gestão</span>
+                <h1 class="course-title" id="curso-titulo">Scrum e Kanban</h1>
 
                 <!-- Instrutor -->
                 <div class="course-instructor">
@@ -314,22 +305,22 @@
                 <div class="class-details">
                     <div class="detail-item">
                         <span class="detail-label">Plataforma</span>
-                        <span class="detail-value">Zoom</span>
+                        <span class="detail-value" id="curso-plataforma">Zoom</span>
                     </div>
                     <div class="detail-item">
                         <span class="detail-label">Dia e Hora</span>
-                        <span class="detail-value">Sábado, às 17h</span>
+                        <span class="detail-value" id="curso-horario">Sábado, às 17h</span>
                     </div>
                     <div class="detail-item">
                         <span class="detail-label">Vagas Disponíveis</span>
-                        <span class="detail-value vagas-badge">5 vagas</span>
+                        <span class="detail-value vagas-badge" id="curso-vagas">5 vagas</span>
                     </div>
                 </div>
 
                 <!-- Preço -->
                 <div class="price-section">
                     <span class="price-label">Investimento</span>
-                    <span class="course-price">5.000 AOA</span>
+                    <span class="course-price" id="curso-preco">5.000 AOA</span>
                 </div>
 
                 <!-- Formulário de Inscrição -->
@@ -364,7 +355,7 @@
                     <div class="bank-card">
                         <div class="bank-row">
                             <span>Valor:</span>
-                            <span>5.000 AOA</span>
+                            <span id="banco-valor">5.000 AOA</span>
                         </div>
                         <div class="bank-row">
                             <span>Entidade:</span>
@@ -379,8 +370,12 @@
 
                 <!-- Botão Pagar Agora -->
                 <div class="payment-action-section">
-                    <button type="button" class="btn btn-success" onclick="pagarAgora()">
-                        Pagar agora
+                    <button type="button" class="btn btn-success" onclick="pagarAgora()" style="display: flex; flex-direction: column; align-items: center;">
+                        <span>Pagar agora</span>
+                        <span style="border: 1px dashed rgb(116, 233, 120); width: fit-content; padding: 4px; box-sizing: border-box; display: flex; border-radius: 10px; margin-top: 10px;">
+                            <img style="max-width: 27px;" src="../assets/icons/mcx_express_app_icon.webp" alt="">
+                            <img style="max-width: 27px;" src="../assets/icons/mcx_reference_icon.webp" alt="">
+                        </span>
                     </button>
                 </div>
 
@@ -389,6 +384,117 @@
     </div>
 
     <script>
+        // Lista com os dados de cada curso
+        const cursos = {
+            scrum: {
+                bannerTexto: "Gestão Ágil",
+                cor: "linear-gradient(135deg, #0073b1, #004b76)",
+                categoria: "Gestão",
+                titulo: "Scrum e Kanban",
+                plataforma: "Zoom",
+                horario: "Sábado, às 17h",
+                vagas: "5 vagas",
+                preco: "5.000 AOA"
+            },
+            sap: {
+                bannerTexto: "SAP ERP",
+                cor: "linear-gradient(135deg, #008fd3, #003b6f)",
+                categoria: "Gestão Empresarial (ERP)",
+                titulo: "SAP S/4HANA: Fundamentos e Processos Empresariais",
+                plataforma: "Zoom",
+                horario: "Sábado, às 14h",
+                vagas: "8 vagas",
+                preco: "35.000 AOA"
+            },
+            kpis: {
+                bannerTexto: "Green Belt",
+                cor: "linear-gradient(135deg, #057642, #004b2a)",
+                categoria: "Engenharia",
+                titulo: "Introdução à Análise de Dados e Indicadores (KPIs)",
+                plataforma: "Zoom",
+                horario: "Domingo, às 16h",
+                vagas: "10 vagas",
+                preco: "5.000 AOA"
+            },
+            teams: {
+                bannerTexto: "Microsoft 365",
+                cor: "linear-gradient(135deg, #464eb8, #28328c)",
+                categoria: "Produtividade",
+                titulo: "Teams + Outlook",
+                plataforma: "Teams",
+                horario: "Quinta, às 19h",
+                vagas: "12 vagas",
+                preco: "10.000 AOA"
+            },
+            excel: {
+                bannerTexto: "Microsoft Excel",
+                cor: "linear-gradient(135deg, #107c41, #0c5930)",
+                categoria: "Dados e Planilhas",
+                titulo: "Excel: Do Zero ao Profissional para o Mercado",
+                plataforma: "Zoom",
+                horario: "Sábado, às 10h",
+                vagas: "6 vagas",
+                preco: "30.000 AOA"
+            },
+            powerapps: {
+                bannerTexto: "Power Platform",
+                cor: "linear-gradient(135deg, #742774, #481548)",
+                categoria: "Automação",
+                titulo: "Power Apps e Power Automate: Automação sem Código",
+                plataforma: "Teams",
+                horario: "Domingo, às 15h",
+                vagas: "7 vagas",
+                preco: "20.000 AOA"
+            },
+            powerbi: {
+                bannerTexto: "Business Intelligence",
+                cor: "linear-gradient(135deg, #f2c811, #b3940c)",
+                categoria: "Analytics",
+                titulo: "Power BI e Excel Avançado para Tomada de Decisão",
+                plataforma: "Zoom",
+                horario: "Sábado, às 15h",
+                vagas: "5 vagas",
+                preco: "20.000 AOA"
+            },
+            issabel: {
+                bannerTexto: "Issabel PBX",
+                cor: "linear-gradient(135deg, #ff5722, #bf360c)",
+                categoria: "Telecomunicações",
+                titulo: "Instalação e Gestão de Pbx Issabel (IPBX)",
+                plataforma: "Zoom",
+                horario: "Domingo, às 10h",
+                vagas: "4 vagas",
+                preco: "30.000 AOA"
+            },
+            cameras: {
+                bannerTexto: "CCTV & CFTV",
+                cor: "linear-gradient(135deg, #607d8b, #37474f)",
+                categoria: "Segurança Eletrônica",
+                titulo: "Montagem de Câmeras de Segurança",
+                plataforma: "Zoom",
+                horario: "Sábado, às 09h",
+                vagas: "6 vagas",
+                preco: "A consultar"
+            }
+        };
+
+        // Pega o "id" que vem na URL (ex: detalhes.html?id=sap)
+        const params = new URLSearchParams(window.location.search);
+        const cursoId = params.get('id') || 'scrum';
+        const curso = cursos[cursoId] || cursos.scrum;
+
+        // Preenche a página com os dados do curso selecionado
+        document.getElementById('curso-banner').style.background = curso.cor;
+        document.getElementById('curso-banner-texto').textContent = curso.bannerTexto;
+        document.getElementById('curso-categoria').textContent = curso.categoria;
+        document.getElementById('curso-titulo').textContent = curso.titulo;
+        document.getElementById('curso-plataforma').textContent = curso.plataforma;
+        document.getElementById('curso-horario').textContent = curso.horario;
+        document.getElementById('curso-vagas').textContent = curso.vagas;
+        document.getElementById('curso-preco').textContent = curso.preco;
+        document.getElementById('banco-valor').textContent = curso.preco;
+
+        // Função de pagamento
         function pagarAgora() {
             const form = document.getElementById('inscricao-form');
 
@@ -398,17 +504,18 @@
             }
 
             const dados = {
+                curso: curso.titulo,
                 nome: document.getElementById('nome').value.trim(),
                 bi: document.getElementById('bi').value.trim(),
                 telefone: document.getElementById('telefone').value.trim(),
                 email: document.getElementById('email').value.trim(),
-                valor: '5.000 AOA',
+                valor: curso.preco,
                 entidade: '00930',
                 referencia: '66554327'
             };
 
             console.log('Dados para pagamento:', dados);
-            alert('A processar o pagamento de 5.000 AOA...');
+            alert('A processar o pagamento de ' + curso.preco + ' para o curso: ' + curso.titulo);
         }
     </script>
 
